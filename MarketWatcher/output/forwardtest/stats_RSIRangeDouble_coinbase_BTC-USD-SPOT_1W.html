@@ -1,0 +1,265 @@
+
+            <!DOCTYPE html>
+            <html>
+            <style>
+              table {text-align: right;}
+              table thead th {text-align: center;}
+            </style>
+            <head>
+              <meta charset="UTF-8">
+              <title>Backtesting</title>
+            </head>
+            <body>
+              <h1>stats</h1>
+              <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: center;">
+      <th></th>
+      <th>RSIRangeDouble_coinbase_BTC-USD-SPOT_1W</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Start</th>
+      <td>2016-01-03 00:00:00</td>
+    </tr>
+    <tr>
+      <th>End</th>
+      <td>2026-12-27 00:00:00</td>
+    </tr>
+    <tr>
+      <th>Duration</th>
+      <td>4011 days 00:00:00</td>
+    </tr>
+    <tr>
+      <th>Exposure Time [%]</th>
+      <td>26.480836236933797</td>
+    </tr>
+    <tr>
+      <th>Equity Initial [$]</th>
+      <td>1000000.0</td>
+    </tr>
+    <tr>
+      <th>Equity Final [$]</th>
+      <td>16149979.100795023</td>
+    </tr>
+    <tr>
+      <th>Equity Peak [$]</th>
+      <td>37767196.31230002</td>
+    </tr>
+    <tr>
+      <th>Return [%]</th>
+      <td>1514.9979100795024</td>
+    </tr>
+    <tr>
+      <th>Buy & Hold Return [%]</th>
+      <td>10301.10714616471</td>
+    </tr>
+    <tr>
+      <th>Return (Ann.) [%]</th>
+      <td>486.4927669518966</td>
+    </tr>
+    <tr>
+      <th>Volatility (Ann.) [%]</th>
+      <td>823.9934591668405</td>
+    </tr>
+    <tr>
+      <th>Sharpe Ratio</th>
+      <td>0.5904085299946448</td>
+    </tr>
+    <tr>
+      <th>Sortino Ratio</th>
+      <td>9.48186728386858</td>
+    </tr>
+    <tr>
+      <th>Calmar Ratio</th>
+      <td>8.271755323183276</td>
+    </tr>
+    <tr>
+      <th>Max. Drawdown [%]</th>
+      <td>-58.813727914364414</td>
+    </tr>
+    <tr>
+      <th>Avg. Drawdown [%]</th>
+      <td>-12.187587284962351</td>
+    </tr>
+    <tr>
+      <th>Max. Drawdown Duration</th>
+      <td>1736 days 00:00:00</td>
+    </tr>
+    <tr>
+      <th>Avg. Drawdown Duration</th>
+      <td>209 days 00:00:00</td>
+    </tr>
+    <tr>
+      <th># Trades</th>
+      <td>7</td>
+    </tr>
+    <tr>
+      <th>Win Rate [%]</th>
+      <td>71.42857142857143</td>
+    </tr>
+    <tr>
+      <th>Best Trade [%]</th>
+      <td>765.4282686468653</td>
+    </tr>
+    <tr>
+      <th>Worst Trade [%]</th>
+      <td>-45.0472874948122</td>
+    </tr>
+    <tr>
+      <th>Avg. Trade [%]</th>
+      <td>48.82827028593573</td>
+    </tr>
+    <tr>
+      <th>Max. Trade Duration</th>
+      <td>308 days 00:00:00</td>
+    </tr>
+    <tr>
+      <th>Avg. Trade Duration</th>
+      <td>145 days 00:00:00</td>
+    </tr>
+    <tr>
+      <th>Profit Factor</th>
+      <td>12.727932805251838</td>
+    </tr>
+    <tr>
+      <th>Expectancy [%]</th>
+      <td>130.09325549085275</td>
+    </tr>
+    <tr>
+      <th>SQN</th>
+      <td>0.5559446676698289</td>
+    </tr>
+    <tr>
+      <th>Kelly Criterion</th>
+      <td>0.2945649737342058</td>
+    </tr>
+    <tr>
+      <th>_parameter</th>
+      <td>{'2016-01-03 00:00:00_2018-03-04 00:00:00': {'RSI_shifter': 7, 'RSI_timeperiod': 14, 'RSI_lower_threshold': 28, 'RSI_upper_threshold': 75}, '2018-03-11 00:00:00_2020-05-10 00:00:00': {'RSI_shifter': 7, 'RSI_timeperiod': 14, 'RSI_lower_threshold': 28, 'RSI_upper_threshold': 75}, '2020-05-17 00:00:00_2022-07-17 00:00:00': {'RSI_shifter': 4, 'RSI_timeperiod': 10, 'RSI_lower_threshold': 27, 'RSI_upper_threshold': 75}, '2022-07-24 00:00:00_2024-09-22 00:00:00': {'RSI_shifter': 3, 'RSI_timeperiod': 11, 'RSI_lower_threshold': 27, 'RSI_upper_threshold': 75}, '2024-09-29 00:00:00_2026-12-27 00:00:00': {'RSI_shifter': 6, 'RSI_timeperiod': 17, 'RSI_lower_threshold': 26, 'RSI_upper_threshold': 75}}</td>
+    </tr>
+  </tbody>
+</table> <!-- table -->
+              <h1>trades</h1>
+              <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: center;">
+      <th></th>
+      <th>Size</th>
+      <th>EntryBar</th>
+      <th>ExitBar</th>
+      <th>EntryPrice</th>
+      <th>ExitPrice</th>
+      <th>PnL</th>
+      <th>ReturnPct</th>
+      <th>EntryTime</th>
+      <th>ExitTime</th>
+      <th>Tag</th>
+      <th>Duration</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>1393</td>
+      <td>45</td>
+      <td>53</td>
+      <td>717.76</td>
+      <td>992.96</td>
+      <td>383,357.72</td>
+      <td>38.34</td>
+      <td>2016-11-13</td>
+      <td>2017-01-08</td>
+      <td>NaN</td>
+      <td>56 days</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>617</td>
+      <td>74</td>
+      <td>103</td>
+      <td>2,239.24</td>
+      <td>19,378.99</td>
+      <td>10,575,227.60</td>
+      <td>765.43</td>
+      <td>2017-06-04</td>
+      <td>2017-12-24</td>
+      <td>NaN</td>
+      <td>203 days</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>3377</td>
+      <td>160</td>
+      <td>177</td>
+      <td>3,541.10</td>
+      <td>8,194.34</td>
+      <td>15,713,999.72</td>
+      <td>131.41</td>
+      <td>2019-01-27</td>
+      <td>2019-05-26</td>
+      <td>NaN</td>
+      <td>119 days</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>708</td>
+      <td>285</td>
+      <td>300</td>
+      <td>39,054.26</td>
+      <td>43,172.16</td>
+      <td>2,915,476.57</td>
+      <td>10.54</td>
+      <td>2021-06-20</td>
+      <td>2021-10-03</td>
+      <td>NaN</td>
+      <td>105 days</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>806</td>
+      <td>318</td>
+      <td>341</td>
+      <td>37,942.89</td>
+      <td>20,850.65</td>
+      <td>-13,776,349.46</td>
+      <td>-45.05</td>
+      <td>2022-02-06</td>
+      <td>2022-07-17</td>
+      <td>NaN</td>
+      <td>161 days</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>639</td>
+      <td>404</td>
+      <td>413</td>
+      <td>26,274.42</td>
+      <td>37,462.01</td>
+      <td>7,148,871.18</td>
+      <td>42.58</td>
+      <td>2023-10-01</td>
+      <td>2023-12-03</td>
+      <td>NaN</td>
+      <td>63 days</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>348</td>
+      <td>529</td>
+      <td>573</td>
+      <td>68,845.53</td>
+      <td>46,401.26</td>
+      <td>-7,810,604.23</td>
+      <td>-32.60</td>
+      <td>2026-02-22</td>
+      <td>2026-12-27</td>
+      <td>NaN</td>
+      <td>308 days</td>
+    </tr>
+  </tbody>
+</table> <!-- table -->
+            </body>
+            </html>
+        
