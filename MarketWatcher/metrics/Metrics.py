@@ -6,8 +6,6 @@ import pandas as pd
 from backtesting.lib import OHLCV_AGG, resample_apply
 
 class Metrics(object):
-    def __init__(self):
-        super().__init__()
 
     @staticmethod
     def resample(df_ohlcv, rule, closed='right', label='right'):
@@ -22,11 +20,11 @@ class Metrics(object):
 
     @staticmethod
     def _RANGE_RSI(df, timeperiod):
-        df['diff'] = df['Close'] - df['Open']
-        df['HighRange'] = np.where(df['diff'] > 0, df['High'] - df['Open'], 0)
-        df['LowRange'] = np.where(df['diff'] < 0, df['Low'] - df['Open'], 0)
-        high_range_sum = df['HighRange'].rolling(timeperiod).sum()
-        low_range_sum = df['LowRange'].rolling(timeperiod).sum()
+        diff = df["Close"] - df["Open"]
+        high_range = np.where(diff > 0, df["High"] - df["Open"], 0)
+        low_range = np.where(diff < 0, df["Low"] - df["Open"], 0)
+        high_range_sum = high_range.rolling(timeperiod).sum()
+        low_range_sum = low_range.rolling(timeperiod).sum()
         return high_range_sum / (high_range_sum - low_range_sum) * 100
 
     def RANGE_RSI(self, df_ohlcv, rule, timeperiod=14):
@@ -75,7 +73,7 @@ class Metrics(object):
     def BBANDS(df_ohlcv, rule, timeperiod=5, nbdevup=2, nbdevdn=2, matype=talib.MA_Type.SMA):
         return resample_apply(
             rule, talib.BBANDS, df_ohlcv['Close'],
-            timeperiod=timeperiod, nbdevup=nbdevup, nbdevdn=nbdevdn, matype=talib.MA_Type.SMA)
+            timeperiod=timeperiod, nbdevup=nbdevup, nbdevdn=nbdevdn, matype=matype)
 
     @staticmethod
     def RSI(df_ohlcv, rule, timeperiod=14):
@@ -85,7 +83,7 @@ class Metrics(object):
     @staticmethod
     def MA(df_ohlcv, rule, timeperiod=200, matype=talib.MA_Type.SMA):
         return resample_apply(
-            rule, talib.MA, df_ohlcv['Close'], timeperiod=timeperiod, matype=talib.MA_Type.SMA)
+            rule, talib.MA, df_ohlcv['Close'], timeperiod=timeperiod, matype=matype)
 
     @staticmethod
     def SMA(df_ohlcv, rule, timeperiod=200, overlay=True):
@@ -103,10 +101,10 @@ class Metrics(object):
             rule, talib.WMA, df_ohlcv['Close'], timeperiod=timeperiod)
 
     @staticmethod
-    def _SAR(df, acceleration=0, maximum=0):
+    def _SAR(df, acceleration=0.02, maximum=0.2):
         return talib.SAR(df['High'], df['Low'], acceleration=acceleration, maximum=maximum)
 
-    def SAR(self, df_ohlcv, rule, acceleration=0, maximum=0):
+    def SAR(self, df_ohlcv, rule, acceleration=0.02, maximum=0.2):
         return resample_apply(
             rule, self._SAR, df_ohlcv.df[['High', 'Low']], acceleration, maximum, name='SAR({}, {}, {})')
 
@@ -129,19 +127,14 @@ class Metrics(object):
 
     @staticmethod
     def _MACD_old(df, fastperiod=12, slowperiod=26, signalperiod=9):
-        macd, macd_signal, macd_hist = talib.MACD(df, fastperiod=fastperiod, slowperiod=slowperiod, signalperiod=slowperiod)
+        macd, macd_signal, macd_hist = talib.MACD(df, fastperiod=fastperiod, slowperiod=slowperiod, signalperiod=signalperiod)
         return [macd, macd_signal, macd_hist]
 
     @staticmethod
     def _MACD(df, fastperiod=12, slowperiod=26, signalperiod=9):
-        macd, macd_signal, macd_hist = talib.MACD(df, fastperiod=fastperiod, slowperiod=slowperiod, signalperiod=slowperiod)
+        macd, macd_signal, macd_hist = talib.MACD(df, fastperiod=fastperiod, slowperiod=slowperiod, signalperiod=signalperiod)
 
         macd_hist_diff = macd_hist.diff()
-
-        macd_hist_positive_deep = macd_hist.copy()
-        macd_hist_positive_light = macd_hist.copy()
-        macd_hist_negative_deep = macd_hist.copy()
-        macd_hist_negative_light = macd_hist.copy()
 
         macd_hist_positive_deep = np.where((macd_hist > 0) & (macd_hist_diff > 0), macd_hist.values, np.nan)
         macd_hist_positive_light = np.where((macd_hist > 0) & (macd_hist_diff < 0), macd_hist.values, np.nan)
@@ -181,7 +174,7 @@ class Metrics(object):
     def _STOCH(df, fastk_period=5, slowk_period=3, slowd_period=3):
         return talib.STOCH(df['High'], df['Low'], df['Close'], fastk_period=fastk_period, slowk_period=slowk_period, slowd_period=slowd_period)
 
-    def STOCH(self, df_ohlcv, rule, fastk_period=5, slowk_period=3 ,slowd_period=3):
+    def STOCH(self, df_ohlcv, rule, fastk_period=5, slowk_period=3, slowd_period=3):
         return resample_apply(
             rule, self._STOCH, df_ohlcv.df[['High', 'Low', 'Close']],
             fastk_period, slowk_period, slowd_period, name='STOCH({}, {}, {}, {})')
@@ -205,9 +198,9 @@ class Metrics(object):
         window = 2 * timeperiod + 1
         bears = df['High'].rolling(window, center=center).apply(lambda x: x[timeperiod] == max(x), raw=True)
         bulls = df['Low'].rolling(window, center=center).apply(lambda x: x[timeperiod] == min(x), raw=True)
-        return bears if isBull else bulls # [bears, bulls]
+        return bulls if isBull else bears # [bears, bulls]
 
-    def WilliamsFractal(self, df_ohlcv, rule, timeperiod=2, isBull=True):
+    def WilliamsFractal(self, df_ohlcv, rule, timeperiod=2, isBull=True, center=False):
         name = 'WilliamsFractal_{}'.format('Bull' if isBull else 'Bear') + '({}, {}, {})'
         return resample_apply(
-            rule, self._WilliamsFractal, df_ohlcv.df[['High', 'Low']], timeperiod, isBull, scatter=True, name=name)
+            rule, self._WilliamsFractal, df_ohlcv.df[['High', 'Low']], timeperiod, isBull, center, scatter=True, name=name)
