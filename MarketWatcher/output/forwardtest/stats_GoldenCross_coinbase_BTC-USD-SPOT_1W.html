@@ -1,0 +1,237 @@
+
+            <!DOCTYPE html>
+            <html>
+            <style>
+              table {text-align: right;}
+              table thead th {text-align: center;}
+            </style>
+            <head>
+              <meta charset="UTF-8">
+              <title>Backtesting</title>
+            </head>
+            <body>
+              <h1>stats</h1>
+              <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: center;">
+      <th></th>
+      <th>GoldenCross_coinbase_BTC-USD-SPOT_1W</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Start</th>
+      <td>2016-01-03 00:00:00</td>
+    </tr>
+    <tr>
+      <th>End</th>
+      <td>2027-01-03 00:00:00</td>
+    </tr>
+    <tr>
+      <th>Duration</th>
+      <td>4018 days 00:00:00</td>
+    </tr>
+    <tr>
+      <th>Exposure Time [%]</th>
+      <td>31.65217391304348</td>
+    </tr>
+    <tr>
+      <th>Equity Initial [$]</th>
+      <td>1000000.0</td>
+    </tr>
+    <tr>
+      <th>Equity Final [$]</th>
+      <td>413565.3615450008</td>
+    </tr>
+    <tr>
+      <th>Equity Peak [$]</th>
+      <td>2272498.5996800005</td>
+    </tr>
+    <tr>
+      <th>Return [%]</th>
+      <td>-58.64346384549992</td>
+    </tr>
+    <tr>
+      <th>Buy & Hold Return [%]</th>
+      <td>11768.461094325205</td>
+    </tr>
+    <tr>
+      <th>Return (Ann.) [%]</th>
+      <td>-42.90620653685365</td>
+    </tr>
+    <tr>
+      <th>Volatility (Ann.) [%]</th>
+      <td>58.43072758752932</td>
+    </tr>
+    <tr>
+      <th>Sharpe Ratio</th>
+      <td>-0.7343089553793437</td>
+    </tr>
+    <tr>
+      <th>Sortino Ratio</th>
+      <td>-0.6967299026753789</td>
+    </tr>
+    <tr>
+      <th>Calmar Ratio</th>
+      <td>-0.5181902571298318</td>
+    </tr>
+    <tr>
+      <th>Max. Drawdown [%]</th>
+      <td>-82.800102754737</td>
+    </tr>
+    <tr>
+      <th>Avg. Drawdown [%]</th>
+      <td>-27.93721228675276</td>
+    </tr>
+    <tr>
+      <th>Max. Drawdown Duration</th>
+      <td>1876 days 00:00:00</td>
+    </tr>
+    <tr>
+      <th>Avg. Drawdown Duration</th>
+      <td>460 days 00:00:00</td>
+    </tr>
+    <tr>
+      <th># Trades</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Win Rate [%]</th>
+      <td>40.0</td>
+    </tr>
+    <tr>
+      <th>Best Trade [%]</th>
+      <td>40.48105271473234</td>
+    </tr>
+    <tr>
+      <th>Worst Trade [%]</th>
+      <td>-51.726664445226604</td>
+    </tr>
+    <tr>
+      <th>Avg. Trade [%]</th>
+      <td>-17.63121920716455</td>
+    </tr>
+    <tr>
+      <th>Max. Trade Duration</th>
+      <td>469 days 00:00:00</td>
+    </tr>
+    <tr>
+      <th>Avg. Trade Duration</th>
+      <td>251 days 00:00:00</td>
+    </tr>
+    <tr>
+      <th>Profit Factor</th>
+      <td>0.5278969661602331</td>
+    </tr>
+    <tr>
+      <th>Expectancy [%]</th>
+      <td>-10.867833132185796</td>
+    </tr>
+    <tr>
+      <th>SQN</th>
+      <td>-0.5283852901081973</td>
+    </tr>
+    <tr>
+      <th>Kelly Criterion</th>
+      <td>-0.3414846679636545</td>
+    </tr>
+    <tr>
+      <th>_parameter</th>
+      <td>{'2016-01-03 00:00:00_2018-03-11 00:00:00': {'GoldenCross_timeperiod_short': 12, 'GoldenCross_timeperiod_long': 27}, '2018-03-18 00:00:00_2020-05-24 00:00:00': {'GoldenCross_timeperiod_short': 12, 'GoldenCross_timeperiod_long': 27}, '2020-05-31 00:00:00_2022-08-07 00:00:00': {'GoldenCross_timeperiod_short': 11, 'GoldenCross_timeperiod_long': 28}, '2022-08-14 00:00:00_2024-10-20 00:00:00': {'GoldenCross_timeperiod_short': 15, 'GoldenCross_timeperiod_long': 45}, '2024-10-27 00:00:00_2027-01-03 00:00:00': {'GoldenCross_timeperiod_short': 9, 'GoldenCross_timeperiod_long': 30}}</td>
+    </tr>
+  </tbody>
+</table> <!-- table -->
+              <h1>trades</h1>
+              <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: center;">
+      <th></th>
+      <th>Size</th>
+      <th>EntryBar</th>
+      <th>ExitBar</th>
+      <th>EntryPrice</th>
+      <th>ExitPrice</th>
+      <th>PnL</th>
+      <th>ReturnPct</th>
+      <th>EntryTime</th>
+      <th>ExitTime</th>
+      <th>Tag</th>
+      <th>Duration</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>174</td>
+      <td>175</td>
+      <td>219</td>
+      <td>5,721.58</td>
+      <td>8,037.73</td>
+      <td>403,010.82</td>
+      <td>40.48</td>
+      <td>2019-05-12</td>
+      <td>2020-03-15</td>
+      <td>NaN</td>
+      <td>308 days</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>174</td>
+      <td>219</td>
+      <td>229</td>
+      <td>8,045.77</td>
+      <td>9,677.45</td>
+      <td>283,912.71</td>
+      <td>20.28</td>
+      <td>2020-03-15</td>
+      <td>2020-05-24</td>
+      <td>NaN</td>
+      <td>70 days</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>34</td>
+      <td>301</td>
+      <td>344</td>
+      <td>48,282.22</td>
+      <td>23,307.44</td>
+      <td>-849,142.66</td>
+      <td>-51.73</td>
+      <td>2021-10-10</td>
+      <td>2022-08-07</td>
+      <td>NaN</td>
+      <td>301 days</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>7</td>
+      <td>492</td>
+      <td>559</td>
+      <td>105,803.63</td>
+      <td>76,815.13</td>
+      <td>-202,919.47</td>
+      <td>-27.40</td>
+      <td>2025-06-08</td>
+      <td>2026-09-20</td>
+      <td>NaN</td>
+      <td>469 days</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>8</td>
+      <td>559</td>
+      <td>574</td>
+      <td>76,891.95</td>
+      <td>49,229.94</td>
+      <td>-221,296.05</td>
+      <td>-35.98</td>
+      <td>2026-09-20</td>
+      <td>2027-01-03</td>
+      <td>NaN</td>
+      <td>105 days</td>
+    </tr>
+  </tbody>
+</table> <!-- table -->
+            </body>
+            </html>
+        

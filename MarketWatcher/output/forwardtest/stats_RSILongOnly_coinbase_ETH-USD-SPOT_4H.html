@@ -1,0 +1,475 @@
+
+            <!DOCTYPE html>
+            <html>
+            <style>
+              table {text-align: right;}
+              table thead th {text-align: center;}
+            </style>
+            <head>
+              <meta charset="UTF-8">
+              <title>Backtesting</title>
+            </head>
+            <body>
+              <h1>stats</h1>
+              <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: center;">
+      <th></th>
+      <th>RSILongOnly_coinbase_ETH-USD-SPOT_4H</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Start</th>
+      <td>2021-12-11 00:00:00</td>
+    </tr>
+    <tr>
+      <th>End</th>
+      <td>2026-12-31 08:00:00</td>
+    </tr>
+    <tr>
+      <th>Duration</th>
+      <td>1846 days 08:00:00</td>
+    </tr>
+    <tr>
+      <th>Exposure Time [%]</th>
+      <td>16.562866684718838</td>
+    </tr>
+    <tr>
+      <th>Equity Initial [$]</th>
+      <td>1000000.0</td>
+    </tr>
+    <tr>
+      <th>Equity Final [$]</th>
+      <td>4010542.2820403166</td>
+    </tr>
+    <tr>
+      <th>Equity Peak [$]</th>
+      <td>4010542.2820403166</td>
+    </tr>
+    <tr>
+      <th>Return [%]</th>
+      <td>301.05422820403163</td>
+    </tr>
+    <tr>
+      <th>Buy & Hold Return [%]</th>
+      <td>-57.74277319798651</td>
+    </tr>
+    <tr>
+      <th>Return (Ann.) [%]</th>
+      <td>31.5841697079283</td>
+    </tr>
+    <tr>
+      <th>Volatility (Ann.) [%]</th>
+      <td>35.394310671765844</td>
+    </tr>
+    <tr>
+      <th>Sharpe Ratio</th>
+      <td>0.8923515985613782</td>
+    </tr>
+    <tr>
+      <th>Sortino Ratio</th>
+      <td>2.111439344183602</td>
+    </tr>
+    <tr>
+      <th>Calmar Ratio</th>
+      <td>1.1840751336553836</td>
+    </tr>
+    <tr>
+      <th>Max. Drawdown [%]</th>
+      <td>-26.67412633725711</td>
+    </tr>
+    <tr>
+      <th>Avg. Drawdown [%]</th>
+      <td>-4.507135232441948</td>
+    </tr>
+    <tr>
+      <th>Max. Drawdown Duration</th>
+      <td>652 days 04:00:00</td>
+    </tr>
+    <tr>
+      <th>Avg. Drawdown Duration</th>
+      <td>28 days 18:00:00</td>
+    </tr>
+    <tr>
+      <th># Trades</th>
+      <td>22</td>
+    </tr>
+    <tr>
+      <th>Win Rate [%]</th>
+      <td>63.63636363636363</td>
+    </tr>
+    <tr>
+      <th>Best Trade [%]</th>
+      <td>46.200815179739486</td>
+    </tr>
+    <tr>
+      <th>Worst Trade [%]</th>
+      <td>-1.684562427025671</td>
+    </tr>
+    <tr>
+      <th>Avg. Trade [%]</th>
+      <td>6.519816442346493</td>
+    </tr>
+    <tr>
+      <th>Max. Trade Duration</th>
+      <td>74 days 20:00:00</td>
+    </tr>
+    <tr>
+      <th>Avg. Trade Duration</th>
+      <td>13 days 21:00:00</td>
+    </tr>
+    <tr>
+      <th>Profit Factor</th>
+      <td>44.507493367047324</td>
+    </tr>
+    <tr>
+      <th>Expectancy [%]</th>
+      <td>7.273916143125255</td>
+    </tr>
+    <tr>
+      <th>SQN</th>
+      <td>2.1348147841986607</td>
+    </tr>
+    <tr>
+      <th>Kelly Criterion</th>
+      <td>0.6201041198962292</td>
+    </tr>
+    <tr>
+      <th>_parameter</th>
+      <td>{'2021-12-11 00:00:00_2022-12-15 00:00:00': {'RSI_shifter': 4, 'RSI_timeperiod': 24, 'RSI_lower_threshold': 21, 'RSI_upper_threshold': 74}, '2022-12-15 04:00:00_2023-12-19 04:00:00': {'RSI_shifter': 4, 'RSI_timeperiod': 24, 'RSI_lower_threshold': 21, 'RSI_upper_threshold': 74}, '2023-12-19 08:00:00_2024-12-22 08:00:00': {'RSI_shifter': 5, 'RSI_timeperiod': 23, 'RSI_lower_threshold': 22, 'RSI_upper_threshold': 70}, '2024-12-22 12:00:00_2025-12-26 12:00:00': {'RSI_shifter': 6, 'RSI_timeperiod': 26, 'RSI_lower_threshold': 21, 'RSI_upper_threshold': 71}, '2025-12-26 16:00:00_2026-12-31 08:00:00': {'RSI_shifter': 6, 'RSI_timeperiod': 39, 'RSI_lower_threshold': 23, 'RSI_upper_threshold': 71}}</td>
+    </tr>
+  </tbody>
+</table> <!-- table -->
+              <h1>trades</h1>
+              <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: center;">
+      <th></th>
+      <th>Size</th>
+      <th>EntryBar</th>
+      <th>ExitBar</th>
+      <th>EntryPrice</th>
+      <th>ExitPrice</th>
+      <th>PnL</th>
+      <th>ReturnPct</th>
+      <th>EntryTime</th>
+      <th>ExitTime</th>
+      <th>Tag</th>
+      <th>Duration</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>853</td>
+      <td>1112</td>
+      <td>1115</td>
+      <td>1,171.16</td>
+      <td>1,243.35</td>
+      <td>61,578.08</td>
+      <td>6.16</td>
+      <td>2022-06-14 08:00:00</td>
+      <td>2022-06-14 20:00:00</td>
+      <td>NaN</td>
+      <td>0 days 12:00:00</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>852</td>
+      <td>1115</td>
+      <td>1321</td>
+      <td>1,244.59</td>
+      <td>1,574.80</td>
+      <td>281,336.07</td>
+      <td>26.53</td>
+      <td>2022-06-14 20:00:00</td>
+      <td>2022-07-19 04:00:00</td>
+      <td>NaN</td>
+      <td>34 days 08:00:00</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1145</td>
+      <td>2006</td>
+      <td>2214</td>
+      <td>1,172.02</td>
+      <td>1,307.40</td>
+      <td>155,009.13</td>
+      <td>11.55</td>
+      <td>2022-11-10 08:00:00</td>
+      <td>2022-12-15 00:00:00</td>
+      <td>NaN</td>
+      <td>34 days 16:00:00</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>1045</td>
+      <td>2731</td>
+      <td>2939</td>
+      <td>1,433.39</td>
+      <td>2,061.25</td>
+      <td>656,111.65</td>
+      <td>43.80</td>
+      <td>2023-03-11 04:00:00</td>
+      <td>2023-04-14 20:00:00</td>
+      <td>NaN</td>
+      <td>34 days 16:00:00</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>1282</td>
+      <td>3692</td>
+      <td>3693</td>
+      <td>1,679.17</td>
+      <td>1,689.10</td>
+      <td>12,733.48</td>
+      <td>0.59</td>
+      <td>2023-08-18 08:00:00</td>
+      <td>2023-08-18 12:00:00</td>
+      <td>NaN</td>
+      <td>0 days 04:00:00</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>1281</td>
+      <td>3693</td>
+      <td>3694</td>
+      <td>1,690.79</td>
+      <td>1,685.74</td>
+      <td>-6,467.90</td>
+      <td>-0.30</td>
+      <td>2023-08-18 12:00:00</td>
+      <td>2023-08-18 16:00:00</td>
+      <td>NaN</td>
+      <td>0 days 04:00:00</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>1280</td>
+      <td>3694</td>
+      <td>3695</td>
+      <td>1,687.43</td>
+      <td>1,659.00</td>
+      <td>-36,384.95</td>
+      <td>-1.68</td>
+      <td>2023-08-18 16:00:00</td>
+      <td>2023-08-18 20:00:00</td>
+      <td>NaN</td>
+      <td>0 days 04:00:00</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>1278</td>
+      <td>3695</td>
+      <td>3696</td>
+      <td>1,660.66</td>
+      <td>1,656.77</td>
+      <td>-4,970.14</td>
+      <td>-0.23</td>
+      <td>2023-08-18 20:00:00</td>
+      <td>2023-08-19 00:00:00</td>
+      <td>NaN</td>
+      <td>0 days 04:00:00</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>1277</td>
+      <td>3696</td>
+      <td>3697</td>
+      <td>1,658.43</td>
+      <td>1,660.85</td>
+      <td>3,094.46</td>
+      <td>0.15</td>
+      <td>2023-08-19 00:00:00</td>
+      <td>2023-08-19 04:00:00</td>
+      <td>NaN</td>
+      <td>0 days 04:00:00</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>1276</td>
+      <td>3697</td>
+      <td>3698</td>
+      <td>1,662.51</td>
+      <td>1,658.77</td>
+      <td>-4,773.32</td>
+      <td>-0.23</td>
+      <td>2023-08-19 04:00:00</td>
+      <td>2023-08-19 08:00:00</td>
+      <td>NaN</td>
+      <td>0 days 04:00:00</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>1275</td>
+      <td>3698</td>
+      <td>3699</td>
+      <td>1,660.43</td>
+      <td>1,661.15</td>
+      <td>919.57</td>
+      <td>0.04</td>
+      <td>2023-08-19 08:00:00</td>
+      <td>2023-08-19 12:00:00</td>
+      <td>NaN</td>
+      <td>0 days 04:00:00</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>1273</td>
+      <td>3699</td>
+      <td>3700</td>
+      <td>1,662.81</td>
+      <td>1,660.06</td>
+      <td>-3,502.21</td>
+      <td>-0.17</td>
+      <td>2023-08-19 12:00:00</td>
+      <td>2023-08-19 16:00:00</td>
+      <td>NaN</td>
+      <td>0 days 04:00:00</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>1272</td>
+      <td>3700</td>
+      <td>3701</td>
+      <td>1,661.72</td>
+      <td>1,681.59</td>
+      <td>25,274.56</td>
+      <td>1.20</td>
+      <td>2023-08-19 16:00:00</td>
+      <td>2023-08-19 20:00:00</td>
+      <td>NaN</td>
+      <td>0 days 04:00:00</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>1271</td>
+      <td>3701</td>
+      <td>3702</td>
+      <td>1,683.27</td>
+      <td>1,677.16</td>
+      <td>-7,767.83</td>
+      <td>-0.36</td>
+      <td>2023-08-19 20:00:00</td>
+      <td>2023-08-20 00:00:00</td>
+      <td>NaN</td>
+      <td>0 days 04:00:00</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>1270</td>
+      <td>3702</td>
+      <td>3703</td>
+      <td>1,678.84</td>
+      <td>1,669.63</td>
+      <td>-11,693.09</td>
+      <td>-0.55</td>
+      <td>2023-08-20 00:00:00</td>
+      <td>2023-08-20 04:00:00</td>
+      <td>NaN</td>
+      <td>0 days 04:00:00</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>1268</td>
+      <td>3703</td>
+      <td>4091</td>
+      <td>1,671.30</td>
+      <td>1,677.48</td>
+      <td>7,836.71</td>
+      <td>0.37</td>
+      <td>2023-08-20 04:00:00</td>
+      <td>2023-10-23 20:00:00</td>
+      <td>NaN</td>
+      <td>64 days 16:00:00</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>712</td>
+      <td>5628</td>
+      <td>5629</td>
+      <td>2,988.56</td>
+      <td>2,983.81</td>
+      <td>-3,378.85</td>
+      <td>-0.16</td>
+      <td>2024-07-06 00:00:00</td>
+      <td>2024-07-06 04:00:00</td>
+      <td>NaN</td>
+      <td>0 days 04:00:00</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>711</td>
+      <td>5629</td>
+      <td>5689</td>
+      <td>2,986.79</td>
+      <td>3,489.12</td>
+      <td>357,153.92</td>
+      <td>16.82</td>
+      <td>2024-07-06 04:00:00</td>
+      <td>2024-07-16 04:00:00</td>
+      <td>NaN</td>
+      <td>10 days 00:00:00</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>1029</td>
+      <td>5814</td>
+      <td>5815</td>
+      <td>2,411.20</td>
+      <td>2,420.60</td>
+      <td>9,673.85</td>
+      <td>0.39</td>
+      <td>2024-08-06 00:00:00</td>
+      <td>2024-08-06 04:00:00</td>
+      <td>NaN</td>
+      <td>0 days 04:00:00</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>1028</td>
+      <td>5815</td>
+      <td>5816</td>
+      <td>2,423.02</td>
+      <td>2,494.19</td>
+      <td>73,162.14</td>
+      <td>2.94</td>
+      <td>2024-08-06 04:00:00</td>
+      <td>2024-08-06 08:00:00</td>
+      <td>NaN</td>
+      <td>0 days 04:00:00</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>1027</td>
+      <td>5816</td>
+      <td>6108</td>
+      <td>2,496.68</td>
+      <td>2,670.53</td>
+      <td>178,539.65</td>
+      <td>6.96</td>
+      <td>2024-08-06 08:00:00</td>
+      <td>2024-09-24 00:00:00</td>
+      <td>NaN</td>
+      <td>48 days 16:00:00</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>1752</td>
+      <td>9833</td>
+      <td>10282</td>
+      <td>1,565.35</td>
+      <td>2,288.56</td>
+      <td>1,267,057.31</td>
+      <td>46.20</td>
+      <td>2026-06-06 20:00:00</td>
+      <td>2026-08-20 16:00:00</td>
+      <td>NaN</td>
+      <td>74 days 20:00:00</td>
+    </tr>
+  </tbody>
+</table> <!-- table -->
+            </body>
+            </html>
+        
